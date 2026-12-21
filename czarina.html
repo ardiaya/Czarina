@@ -3,59 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Czarina</title>
+<title>Czarina Roses</title>
 <style>
-  body{margin:0;min-height:100vh;background:#12372f;color:#fff4ee;font-family:Georgia,serif;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box}
-  h1{font-weight:normal;font-style:italic;font-size:clamp(2rem,9vw,3rem);margin:0 0 8px}
-  svg{width:min(100%,420px);height:auto}
-  p{max-width:32ch;line-height:1.7;margin:6px auto;font-size:1.1rem}
-  button{margin-top:20px;font:inherit;background:#eaf5d8;color:#12372f;border:0;border-radius:99px;padding:10px 28px;cursor:pointer}
-  .stem{stroke:#5f9e6e;stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500;animation:grow 1.6s ease-out forwards}
+  body{margin:0;min-height:100vh;background:linear-gradient(180deg,#ffe0ea 0,#ffd0de 45%,#fff1e2 100%) fixed;color:#6b2f45;font-family:Georgia,serif;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box;overflow-x:hidden}
+  h1{font-weight:normal;font-style:italic;font-size:clamp(2rem,9vw,3rem);margin:0 0 50px;text-shadow:0 0 16px #fffa}
+  svg{width:min(100%,420px);height:auto;overflow:visible;filter:drop-shadow(0 6px 10px #b0507050)}
+  p{line-height:1.7;margin:10px 0;font-size:1.08rem}
+  main{position:relative;z-index:1}
+  button{margin-top:20px;font:inherit;background:#fff;color:#6b2f45;border:0;border-radius:99px;padding:10px 28px;cursor:pointer;box-shadow:0 2px 10px #b0507040}
+  .stem{stroke:#6fa86f;stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500;animation:grow 1.6s ease-out forwards}
+  .twig{stroke:#86b684;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:grow 1.4s ease-out forwards}
   .bloom{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:open 1.1s cubic-bezier(.3,1.4,.5,1) forwards}
   .later{opacity:0;animation:show 1s forwards}
+  .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
+  .fly{position:fixed;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px #fff8;animation:fly ease-in-out infinite alternate;pointer-events:none}
+  #message{width:min(760px,calc(100vw - 32px));margin:0 auto}
   @keyframes grow{to{stroke-dashoffset:0}}
   @keyframes open{from{transform:scale(0) rotate(-120deg)}to{transform:scale(1) rotate(0)}}
   @keyframes show{to{opacity:1}}
-  @media (prefers-reduced-motion:reduce){.stem,.bloom,.later{animation-duration:.01s;animation-delay:0s!important}}
-  body{background:radial-gradient(circle at 50% 35%,#5a2036 0,#2c0f20 45%,#14060f 100%);overflow-x:hidden}
-  h1{text-shadow:0 0 18px #cfeac077}
-  svg{overflow:visible;filter:drop-shadow(0 8px 14px #0007)}
-  main{position:relative;z-index:1}
-  .sway{transform-box:fill-box;transform-origin:30% 0;animation:sway 3.5s ease-in-out infinite alternate}
-  @keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-  .fly{position:fixed;width:5px;height:5px;border-radius:50%;background:#fff3b0;box-shadow:0 0 10px 3px #fff3b088;animation:fly ease-in-out infinite alternate;pointer-events:none}
+  @keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
   @keyframes fly{from{opacity:.1;transform:translate(0,0)}to{opacity:.9;transform:translate(25px,-60px)}}
-  @media (prefers-reduced-motion:reduce){.sway,.fly{animation:none}}
-  #message{width:min(760px,calc(100vw - 32px));margin:0 auto}
-  #message p{max-width:none}
+  @media (prefers-reduced-motion:reduce){.stem,.twig,.bloom,.later{animation-duration:.01s;animation-delay:0s!important}.sway,.fly{animation:none}}
 </style>
 </head>
 <body>
 <main id="card">
   <h1 id="title"></h1>
-  <svg viewBox="0 0 400 440" role="img" aria-label="Red rose garden">
+  <svg viewBox="0 0 400 440" role="img" aria-label="Pink roses with baby's breath">
     <defs>
-      <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8cc47a"/><stop offset="1" stop-color="#2f6b45"/></linearGradient>
-      <radialGradient id="bell" cx=".4" cy=".35" r=".8"><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#d5e8c6"/></radialGradient>
+      <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9fd18a"/><stop offset="1" stop-color="#4f9a5a"/></linearGradient>
+      <linearGradient id="blade" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#4f9a5a"/><stop offset="1" stop-color="#b4e29a"/></linearGradient>
     </defs>
-    <circle class="later" cx="340" cy="0" r="28" fill="#fdf6d0"/>
     <g id="stems"></g>
-    <g id="leaves" class="later" style="animation-delay:1s" fill="#4f8a5e"></g>
+    <g id="leaves" class="later" style="animation-delay:1s"></g>
+    <g id="gyp"></g>
     <g id="roses"></g>
-    <path d="M0 425Q100 385 200 405T400 400V440H0Z" fill="#1d4a37"/>
+    <path d="M0 434Q100 424 200 430T400 428V440H0Z" fill="#8cc56f"/>
+    <g id="grass" class="later" style="animation-delay:.6s"></g>
   </svg>
   <div id="message"></div>
   <button class="later" id="again">Repeat</button>
 </main>
 <script>
 // ===== PALITAN MO ITO =====
-const TITLE = "A little something for you 🌼";
+const TITLE = "For the mom-to-be";
 const MESSAGE = [
-  " ",
-  " ",
-  " ",
-  " ",
-  " " 
+  "For the soon-to-be girl momma!",
+  "Wishing you a beautiful and healthy journey as you welcome your little princess.",
+  "Enjoy every moment of this new chapter.",
+  "Happy Holidays, Czarina! 🎀🌷"
 ];
 // ==========================
 
@@ -67,27 +63,66 @@ function add(parent, tag, attrs, delay) {
   document.getElementById(parent).appendChild(el);
   return el;
 }
-// stems: [base x, bend x, bend y, tip x, tip y]
-const stems = [[110,95,240,65,185],[145,120,200,120,90],[195,190,200,200,45],[255,280,200,285,90],[290,310,250,338,185],[180,170,280,150,205],[225,235,270,255,200]];
-stems.forEach(([bx,cx,cy,ex,ey], i) => {
-  add("stems", "path", {class:"stem", d:`M${bx} 415 Q${cx} ${cy} ${ex} ${ey}`}, i*.15);
+let seed = 7;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const pt = (b,c,e,t) => { const u = 1-t; return [u*u*b[0]+2*u*t*c[0]+t*t*e[0], u*u*b[1]+2*u*t*c[1]+t*t*e[1]]; };
+
+// baby's breath: thin branching sprays dotted with tiny white blossoms
+function blossom(parent, x, y, delay) {
+  const g = add(parent, "g", {transform:`translate(${x.toFixed(1)} ${y.toFixed(1)})`});
+  const b = document.createElementNS(NS, "g");
+  b.setAttribute("class", "bloom"); b.style.animationDelay = delay + "s";
+  const r = 2.6 + rnd()*1.6;
+  b.innerHTML = `<circle r="${r.toFixed(1)}" fill="#fff" stroke="#f0d6df" stroke-width=".6"/><circle r=".9" fill="#f3dc9a"/>`;
+  g.appendChild(b);
+}
+const sprays = [[[160,430],[120,300],[60,175]],[[175,430],[160,290],[128,130]],[[195,430],[185,240],[168,70]],
+                [[205,430],[225,240],[245,75]],[[225,430],[255,290],[282,128]],[[245,430],[290,300],[338,178]],
+                [[190,430],[110,350],[40,290]],[[215,430],[300,350],[370,285]]];
+sprays.forEach(([b,c,e], i) => {
+  add("stems", "path", {class:"twig", d:`M${b[0]} ${b[1]} Q${c[0]} ${c[1]} ${e[0]} ${e[1]}`}, 0.1 + i*.1);
+  [.5,.62,.74,.86,.97].forEach((t, j) => {
+    const [x,y] = pt(b,c,e,t);
+    [-1,1].forEach(side => {
+      const ex = x + side*(14+rnd()*12), ey = y - (8+rnd()*12);
+      add("stems", "path", {class:"twig", d:`M${x.toFixed(1)} ${y.toFixed(1)} Q${(x+side*6).toFixed(1)} ${(y-10).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`}, 0.9 + j*.08);
+      const n = 2 + Math.floor(rnd()*2);
+      for (let k = 0; k < n; k++) blossom("gyp", ex+(rnd()-.5)*9, ey+(rnd()-.5)*9, 1.4 + i*.1 + j*.08 + k*.05);
+    });
+    blossom("gyp", x+(rnd()-.5)*5, y-3, 1.4 + i*.1 + j*.08);
+  });
+  blossom("gyp", e[0], e[1]-3, 2.2); blossom("gyp", e[0]+5, e[1]+2, 2.25);
+});
+
+// pink roses
+const roses = [[92,180],[142,115],[205,78],[268,118],[322,180],[158,230],[250,232]];
+roses.forEach(([ex,ey], i) => {
+  const bx = 150 + i*16;
+  add("stems", "path", {class:"stem", d:`M${bx} 430 Q${(bx+ex)/2} ${(430+ey)/2+30} ${ex} ${ey}`}, i*.15);
   const spot = add("roses", "g", {transform:`translate(${ex} ${ey})`});
   const g = document.createElementNS(NS, "g");
   g.setAttribute("class", "bloom");
-  g.style.animationDelay = (1.1 + i*.2) + "s";
-  [[40,22,5,"#8f0f24"],[25,19,5,"#b8132f"],[12,13,4,"#dc2440"]].forEach(([d,r,n,c], ring) => {
+  g.style.animationDelay = (1.2 + i*.2) + "s";
+  let h = "";
+  [[40,22,6,"#f2a5c0"],[27,19,5,"#ec86ab"],[14,13,4,"#e2688f"]].forEach(([d,r,n,c], ring) => {
     for (let p = 0; p < n; p++) {
       const t = p/n*Math.PI*2 + ring*.7 + i;
-      g.innerHTML += `<circle cx="${Math.cos(t)*d*.55}" cy="${Math.sin(t)*d*.55}" r="${r}" fill="${c}" stroke="#5c0716" stroke-width="1.5"/>`;
+      h += `<circle cx="${(Math.cos(t)*d*.55).toFixed(1)}" cy="${(Math.sin(t)*d*.55).toFixed(1)}" r="${r}" fill="${c}" stroke="#c4527c" stroke-width="1.2"/>`;
     }
   });
-  g.innerHTML += `<circle r="10" fill="#a80f29"/><path d="M-6 1C-5-8 8-7 6 2S-4 7-2 0 3-2 2 1" fill="none" stroke="#ff7b8c" stroke-width="2"/>`;
+  h += `<circle r="9" fill="#d9507c"/><path d="M-6 1C-5-8 8-7 6 2S-4 7-2 0 3-2 2 1" fill="none" stroke="#ffd3e1" stroke-width="2"/>`;
+  g.innerHTML = `<g class="sway" style="animation-delay:-${i*.9}s">${h}</g>`;
   spot.appendChild(g);
 });
-// leaves rising from the ground
-[[95,20,260],[100,150,230],[200,120,280],[205,290,270],[300,250,235],[305,385,265]].forEach(([bx,tx,ty]) =>
-  add("leaves", "path", {d:`M${bx} 420Q${tx-35} ${ty+80} ${tx} ${ty}Q${tx+35} ${ty+80} ${bx} 420Z`, fill:"url(#leaf)", stroke:"#a9d693", "stroke-width":1.5}));
-for (let i = 0; i < 18; i++) {
+
+// leaves and grass
+[[130,70,360],[165,120,335],[240,290,335],[275,335,360],[200,170,390],[215,250,390]].forEach(([bx,tx,ty]) =>
+  add("leaves", "path", {d:`M${bx} 432Q${tx-10} ${ty+45} ${tx} ${ty}Q${tx+12} ${ty+45} ${bx+8} 432Z`, fill:"url(#leaf)", stroke:"#76b765", "stroke-width":1}));
+for (let x = 4; x < 400; x += 6 + rnd()*4) {
+  const h = 12 + rnd()*20, lean = (rnd()-.5)*14;
+  add("grass", "path", {d:`M${x} 434Q${x+lean/2} ${434-h*.6} ${x+lean} ${434-h}Q${x+lean/2+2} ${434-h*.5} ${x+2.2} 434Z`, fill:"url(#blade)"});
+}
+for (let i = 0; i < 16; i++) {
   const f = document.createElement("span");
   f.className = "fly";
   f.style.cssText = `left:${Math.random()*95}%;top:${Math.random()*95}%;animation-duration:${3+Math.random()*4}s;animation-delay:-${Math.random()*5}s`;
@@ -98,11 +133,11 @@ document.getElementById("title").textContent = TITLE;
 MESSAGE.forEach((line, i) => {
   const p = document.createElement("p");
   p.className = "later";
-  p.style.animationDelay = (2.6 + i*1.1) + "s";
+  p.style.animationDelay = (3 + i*1.1) + "s";
   p.textContent = line;
   document.getElementById("message").appendChild(p);
 });
-document.getElementById("again").style.animationDelay = (2.8 + MESSAGE.length*1.1) + "s";
+document.getElementById("again").style.animationDelay = (3.2 + MESSAGE.length*1.1) + "s";
 document.getElementById("again").onclick = () => location.reload();
 </script>
 </body>
